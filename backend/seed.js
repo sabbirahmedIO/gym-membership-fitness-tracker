@@ -6,6 +6,8 @@ const connectDB = require('./config/db');
 const User = require('./models/User');
 const Membership = require('./models/Membership');
 const Workout = require('./models/Workout');
+const Invoice = require('./models/Invoice');
+const Payment = require('./models/Payment');
 
 const seed = async () => {
   await connectDB();
@@ -13,6 +15,8 @@ const seed = async () => {
   await User.deleteMany();
   await Membership.deleteMany();
   await Workout.deleteMany();
+  await Invoice.deleteMany();
+  await Payment.deleteMany();
 
   const plans = await Membership.insertMany([
     {
@@ -40,8 +44,8 @@ const seed = async () => {
 
   const admin = await User.create({
     name: 'Admin User',
-    email: '2019ahmedsiddiki@gmail.com',
-    password: 'sabbir123',
+    email: 'admin@gymtracker.com',
+    password: 'admin123',
     role: 'admin',
   });
 
@@ -60,6 +64,22 @@ const seed = async () => {
       endDate: new Date(new Date().setMonth(new Date().getMonth() + 3)),
       status: 'active',
     },
+  });
+
+  // One sample paid invoice so the Billing page is not empty on a fresh demo database
+  await Invoice.create({
+    invoiceNumber: 'INV-SEED-0001',
+    user: member._id,
+    plan: plans[1]._id,
+    planName: plans[1].name,
+    type: 'new',
+    amount: plans[1].price,
+    chargedAmount: plans[1].price,
+    chargedCurrency: 'BDT',
+    status: 'paid',
+    paidAt: new Date(),
+    periodStart: member.membership.startDate,
+    periodEnd: member.membership.endDate,
   });
 
   const today = new Date();
