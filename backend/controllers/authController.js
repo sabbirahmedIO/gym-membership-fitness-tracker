@@ -61,6 +61,13 @@ const loginUser = async (req, res, next) => {
 const getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id).populate('membership.plan');
+
+    // A membership whose end date has passed is marked expired the next time the user loads their profile
+    if (user.membership?.status === 'active' && user.membership.endDate && user.membership.endDate < new Date()) {
+      await User.updateOne({ _id: user._id }, { 'membership.status': 'expired' });
+      user.membership.status = 'expired';
+    }
+
     res.json(user);
   } catch (error) {
     next(error);
