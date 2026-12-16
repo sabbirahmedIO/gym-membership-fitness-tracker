@@ -1,5 +1,4 @@
 const Membership = require('../models/Membership');
-const User = require('../models/User');
 
 // @route GET /api/memberships  (public list of active plans)
 const getMemberships = async (req, res, next) => {
@@ -11,25 +10,10 @@ const getMemberships = async (req, res, next) => {
   }
 };
 
-// @route POST /api/memberships/subscribe/:planId  (member chooses a plan)
-const subscribeToPlan = async (req, res, next) => {
-  try {
-    const plan = await Membership.findById(req.params.planId);
-    if (!plan) return res.status(404).json({ message: 'Membership plan not found' });
-
-    const startDate = new Date();
-    const endDate = new Date();
-    endDate.setMonth(endDate.getMonth() + plan.durationInMonths);
-
-    const user = await User.findById(req.user._id);
-    user.membership = { plan: plan._id, startDate, endDate, status: 'active' };
-    await user.save();
-
-    const populated = await user.populate('membership.plan');
-    res.json(populated.membership);
-  } catch (error) {
-    next(error);
-  }
+// @route POST /api/memberships/subscribe/:planId
+// Plans are no longer activated for free. Payment goes through POST /api/billing/checkout.
+const subscribeToPlan = async (req, res) => {
+  res.status(402).json({ message: 'Payment required. Use /api/billing/checkout to buy or renew a plan.' });
 };
 
 // ----- Admin only -----
