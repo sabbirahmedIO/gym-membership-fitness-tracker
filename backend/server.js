@@ -9,12 +9,18 @@ const userRoutes = require('./routes/userRoutes');
 const membershipRoutes = require('./routes/membershipRoutes');
 const workoutRoutes = require('./routes/workoutRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const billingRoutes = require('./routes/billingRoutes');
+const { handleWebhook } = require('./controllers/billingController');
 
 connectDB();
 
 const app = express();
 
 app.use(cors());
+
+// Stripe needs the raw request body to verify its signature, so this must come BEFORE express.json()
+app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), handleWebhook);
+
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -26,6 +32,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/memberships', membershipRoutes);
 app.use('/api/workouts', workoutRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/billing', billingRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
