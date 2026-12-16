@@ -7,12 +7,14 @@ const memberLinks = [
   { to: '/dashboard/history', label: 'Workout History', icon: '≣' },
   { to: '/dashboard/bmi', label: 'BMI Calculator', icon: '◑' },
   { to: '/dashboard/membership', label: 'Membership Plans', icon: '◆' },
+  { to: '/dashboard/invoices', label: 'Billing & Invoices', icon: '▤' },
   { to: '/dashboard/profile', label: 'Profile', icon: '●' },
 ];
 
 const adminLinks = [
   { to: '/admin', label: 'Admin Overview', icon: '◈' },
   { to: '/admin/members', label: 'Member Management', icon: '☰' },
+  { to: '/admin/invoices', label: 'Billing & Revenue', icon: '▤' },
   { to: '/dashboard/profile', label: 'Profile', icon: '●' },
 ];
 
