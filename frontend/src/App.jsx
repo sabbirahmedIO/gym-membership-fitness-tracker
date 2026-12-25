@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+﻿import { Routes, Route } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -14,6 +14,7 @@ import WorkoutTracker from './pages/WorkoutTracker';
 import WorkoutHistory from './pages/WorkoutHistory';
 import AdminDashboard from './pages/AdminDashboard';
 import MemberManagement from './pages/MemberManagement';
+import Invoices from './pages/Invoices';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/dashboard/bmi" element={<BMICalculator />} />
           <Route path="/dashboard/workouts" element={<WorkoutTracker />} />
           <Route path="/dashboard/history" element={<WorkoutHistory />} />
+          <Route path="/dashboard/invoices" element={<Invoices />} />
         </Route>
       </Route>
 
@@ -38,6 +40,7 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/members" element={<MemberManagement />} />
+          <Route path="/admin/invoices" element={<Invoices />} />
         </Route>
       </Route>
 
